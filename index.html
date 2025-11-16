@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NewsHub - Your premium source for the latest news across technology, business, sports, and more">
+    <meta name="author" content="NewsHub">
+    <title>NewsHub - Premium News Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Header -->
+    <header class="hero-header">
+        <div class="header-overlay"></div>
+        <div class="container">
+            <nav class="top-nav">
+                <div class="nav-brand">
+                    <span class="brand-icon">📰</span>
+                    <span class="brand-name">NewsHub</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="sun-icon">☀️</span>
+                        <span class="moon-icon">🌙</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Stay Informed, Stay Ahead</h1>
+                <p class="hero-subtitle">Discover the latest news from around the world, curated just for you</p>
+                
+                <div class="hero-search">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="heroSearchInput" placeholder="Search for news, topics, or keywords...">
+                        <button id="heroSearchBtn" class="search-btn-hero">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="currentColor"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <section class="category-section">
+        <div class="container">
+            <div class="category-scroll">
+                <button class="category-chip active" data-category="general">
+                    <span class="chip-icon">🌍</span>
+                    <span>Top Stories</span>
+                </button>
+                <button class="category-chip" data-category="technology">
+                    <span class="chip-icon">💻</span>
+                    <span>Technology</span>
+                </button>
+                <button class="category-chip" data-category="business">
+                    <span class="chip-icon">💼</span>
+                    <span>Business</span>
+                </button>
+                <button class="category-chip" data-category="sports">
+                    <span class="chip-icon">⚽</span>
+                    <span>Sports</span>
+                </button>
+                <button class="category-chip" data-category="entertainment">
+                    <span class="chip-icon">🎬</span>
+                    <span>Entertainment</span>
+                </button>
+                <button class="category-chip" data-category="science">
+                    <span class="chip-icon">🔬</span>
+                    <span>Science</span>
+                </button>
+                <button class="category-chip" data-category="health">
+                    <span class="chip-icon">🏥</span>
+                    <span>Health</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Fetching the latest news...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="errorState">
+                <div class="error-icon">⚠️</div>
+                <h3 class="error-title">Oops! Something went wrong</h3>
+                <p class="error-message" id="errorMessage"></p>
+                <button class="retry-btn" onclick="location.reload()">Try Again</button>
+            </div>
+
+            <!-- No Results State -->
+            <div class="no-results-state" id="noResultsState">
+                <div class="no-results-icon">🔍</div>
+                <h3 class="no-results-title">No articles found</h3>
+                <p class="no-results-message">Try adjusting your search or browse a different category</p>
+            </div>
+
+            <!-- News Grid -->
+            <div class="news-grid" id="newsGrid">
+                <!-- News cards will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>📰 NewsHub</h3>
+                    <p>Your premium source for global news</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#categories">Categories</a></li>
+                            <li><a href="#about">About</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="https://newsapi.org" target="_blank">NewsAPI</a></li>
+                            <li><a href="#privacy">Privacy</a></li>
+                            <li><a href="#terms">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 NewsHub. All rights reserved.</p>
+                <p class="footer-credit">Powered by <a href="https://newsapi.org" target="_blank">NewsAPI.org</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
